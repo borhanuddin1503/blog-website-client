@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from 'firebase/auth';
 import React, { createContext, useEffect, useState } from 'react';
 import { auth } from '../firebase.init';
 import { GoogleAuthProvider } from "firebase/auth";
@@ -50,6 +50,12 @@ const AuthProvider = ({ children }) => {
         return updateProfile(auth.currentUser, info)
     }
 
+    // signout
+    const signOutuser = () => {
+        setLoading(true)
+        return signOut(auth)
+    }
+
 
 
     const userInfo = {
@@ -61,7 +67,7 @@ const AuthProvider = ({ children }) => {
         UpdateUserInfo,
         loading,
         setLoading,
-
+        signOutuser,
     }
 
     return (

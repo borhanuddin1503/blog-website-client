@@ -8,18 +8,23 @@
     --secondary: rgb(212, 23, 255);
     --pink: rgba(88, 4, 254, 0.701);
     --white: rgb(255, 255, 255);
+    --active: rgb(130, 213, 4);
 }
 
 [theme = 'dark']{
     --primary: rgb(139, 45, 45);
     --secondary: rgb(46, 88, 150);
     --pink: rgba(124, 48, 117, 0.701);
+    --active: rgb(141, 37, 14);
+
 }
 
 [theme = 'light']{
-    --primary: rgb(29, 235, 84);
+     --primary: rgb(29, 235, 84);
     --secondary: rgb(212, 23, 255);
     --pink: rgba(88, 4, 254, 0.701);
+    --white: rgb(255, 255, 255);
+    --active: rgb(130, 213, 4);
 }
 
 @theme {
@@ -31,4 +36,17 @@
 
 @theme {
     --font-poppins: "Poppins", sans-serif;
+}
+
+.active{
+    position: relative;
+}
+.active::after{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--active);
+    content: '';
 }
