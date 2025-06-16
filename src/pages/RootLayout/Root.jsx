@@ -4,7 +4,6 @@ import { Outlet, useLocation, useNavigate } from 'react-router';
 
 const Root = () => {
     const location = useLocation();
-    console.log(location.state)
     const toastMessage = location?.state?.message;
     const navigate = useNavigate();
 

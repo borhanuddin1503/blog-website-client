@@ -9,7 +9,7 @@ const Login = () => {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    const { SignUp, SignInGoogle } = useAuth();
+    const { LogIn , SignInGoogle } = useAuth();
 
 
     const handleLogin = e => {
@@ -19,9 +19,9 @@ const Login = () => {
         const formData = new FormData(form);
         const userInfo = Object.fromEntries(formData.entries());
 
-        SignUp(userInfo.email, userInfo.password)
+        LogIn(userInfo.email, userInfo.password)
             .then(() => {
-                navigate('/', { state: { message: 'Signup Succesfull' } });
+                navigate('/', { state: { message: 'Login Succesfull' } });
                 form.reset()
             })
             .catch(error => {
@@ -71,15 +71,15 @@ return (
             {/* error message */}
             {error && <p className='my-3 text-red-400 font-bold text-center'>{error}</p>}
 
-            <p className='text-center my-2'>already have an account ? <Link to='/login' className='text-blue-400'>Login</Link></p>
+            <p className='text-center my-2'>new to this website? <Link to='/signup' className='text-blue-400'>Sign Up</Link></p>
 
             {/* signUp button */}
-            <input type="submit" className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#61D6DA] to-[#E33FF6] font-bold text-[1.125rem] text-white-color' value={'Sign Up'} />
+            <input type="submit" className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#61D6DA] to-[#E33FF6] font-bold text-[1.125rem] text-white-color' value={'Login'} />
         </form>
 
         <p className='my-10 text-center text-orange-400'>or</p>
         <button className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#FBBC05] to-[#4285F4] font-bold text-[1.125rem] text-white-color' onClick={handleSignInGoogle}>
-            Sign Up with Google
+            Log In with Google
         </button>
     </div>
 );
