@@ -6,6 +6,7 @@ import Root from "../pages/RootLayout/Root";
 import SignUp from "../pages/Authentication pages/signup/SignUp";
 import Login from "../pages/Authentication pages/login/login";
 import Home from "../pages/home/Home";
+import AddBlog from "../pages/AddBlog/AddBlog";
 
 
 export const router = createBrowserRouter([
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: 'login',
         Component: Login
+      },
+      {
+        path: 'addBlog',
+        Component: AddBlog
       }
     ]
   },
