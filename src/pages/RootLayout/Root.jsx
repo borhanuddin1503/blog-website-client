@@ -1,22 +1,38 @@
 import React, { useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import { Outlet, useLocation, useNavigate } from 'react-router';
+import useAuth from '../../Custom Hooks/UseAuth';
+import Navbar from '../../shared components/Navbar';
 
 const Root = () => {
     const location = useLocation();
     const toastMessage = location?.state?.message;
     const navigate = useNavigate();
+    const { observerLoading, loading } = useAuth();
 
     useEffect(() => {
-            if(toastMessage){
-                toast(toastMessage)
-            }
-            navigate(location.pathname, { replace: true , state: {}});
-    } , [toastMessage])
+        if (toastMessage) {
+            toast(toastMessage)
+        }
+        navigate(location.pathname, { replace: true, state: {} });
+    }, [toastMessage])
+
+    if (observerLoading) {
+        return <div className='h-screen w-full flex justify-center items-center'>
+            <span className="loading loading-bars loading-xl"></span>
+        </div>
+    }
 
     return (
         <div>
-            <Outlet></Outlet>
+            <Navbar></Navbar>
+            <div>
+                { loading ? <div className='h-screen w-full flex items-center justify-center'>
+                    <span className="loading loading-spinner text-error"></span>
+                </div> : 
+                <Outlet></Outlet>
+                }
+            </div>
             <ToastContainer />
         </div>
     );

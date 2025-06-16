@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FaRegEyeSlash, FaRegUser, FaRegEye } from "react-icons/fa";
+import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
 import useAuth from '../../../Custom Hooks/UseAuth';
 import { Link, useNavigate } from 'react-router';
@@ -9,7 +10,7 @@ const SignUp = () => {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    const { SignUp , SignInGoogle} = useAuth();
+    const { SignUp, SignInGoogle, UpdateUserInfo , setLoading} = useAuth();
 
     const validatePassword = (password) => {
         const regExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{6,}$/;
@@ -17,25 +18,36 @@ const SignUp = () => {
     }
 
     const handleSignUp = e => {
+        setLoading(true)
         e.preventDefault();
         setError('');
         const form = e.target;
         const formData = new FormData(form);
         const userInfo = Object.fromEntries(formData.entries());
-
+        console.log(userInfo)
         const isValidPass = validatePassword(userInfo.password);
 
         if (isValidPass === true) {
             SignUp(userInfo.email, userInfo.password)
                 .then(() => {
-                    navigate('/', {state:{message: 'Signup Succesfull'}});
-                    form.reset()
+                    UpdateUserInfo({ photoURL: userInfo.photo })
+                        .then(() => {
+                            form.reset()
+                            navigate('/', { state: { message: 'Signup Succesfull' } });
+                        })
+                        .catch(error => {
+                            setError(error.message)
+                        })
                 })
                 .catch(error => {
                     setError(error.message)
                 })
-        }else{
-            setError('Your password must be contain 1 uppercase , 1 lowercase , 1 special character , atleast 6 character and 1 digit')
+                .finally(() => {
+                    setLoading(false);
+                })
+        } else {
+            setError('Your password must be contain 1 uppercase , 1 lowercase , 1 special character , atleast 6 character and 1 digit');
+            setLoading(false)
         }
     }
 
@@ -43,12 +55,15 @@ const SignUp = () => {
     const handleSignInGoogle = () => {
         setError('')
         SignInGoogle()
-        .then(() => {
-            navigate('/', {state:{message: 'SignIn Succesfull'}})
-        })
-        .catch((error) => {
-            setError(error.message)
-        })
+            .then(() => {
+                navigate('/', { state: { message: 'SignIn Succesfull' } })
+            })
+            .catch((error) => {
+                setError(error.message)
+            })
+            .finally(()=>{
+                setLoading(false)
+            })
     }
 
 
@@ -61,7 +76,7 @@ const SignUp = () => {
                 <div>
                     <label className=" block font-medium pl-2">email</label>
                     <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
-                        <FaRegUser />
+                        <MdOutlineEmail />
                         <input type="email" className=" w-full outline-none" placeholder="Email" name='email' required />
                     </div>
                 </div>
@@ -79,18 +94,28 @@ const SignUp = () => {
                     </div>
                 </div>
 
+                {/* get Photo */}
+                <div>
+                    <label className=" block font-medium pl-2">Photo URL</label>
+                    <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
+                        <FaRegUser />
+                        <input type="text" className=" w-full outline-none" placeholder="Photo URL" name='photo' required />
+                    </div>
+                </div>
+
                 {/* error message */}
                 {error && <p className='my-3 text-red-400 font-bold text-center'>{error}</p>}
 
-                <p className='text-center my-2'>already have an account ? <Link to='/login' className='text-blue-400'>Login</Link></p>
+                <p className='text-center my-5'>already have an account ? <Link to='/login' className='text-blue-400'>Login</Link></p>
 
                 {/* signUp button */}
                 <input type="submit" className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#61D6DA] to-[#E33FF6] font-bold text-[1.125rem] text-white-color' value={'Sign Up'} />
             </form>
 
             <p className='my-10 text-center text-orange-400'>or</p>
-            <button className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#FBBC05] to-[#4285F4] font-bold text-[1.125rem] text-white-color' onClick={handleSignInGoogle}>
-                Sign Up with Google
+            <button className='w-full rounded-4xl py-4  cursor-pointer font-bold text-[1.125rem] flex items-center gap-3 justify-center border' onClick={handleSignInGoogle}>
+                <img src="./images/google.png" alt="" className='w-7' />
+                <h2>Sign Up with Google</h2>
             </button>
         </div>
     );

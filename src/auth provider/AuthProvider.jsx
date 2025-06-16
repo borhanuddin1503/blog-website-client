@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, updateProfile } from 'firebase/auth';
 import React, { createContext, useEffect, useState } from 'react';
 import { auth } from '../firebase.init';
 import { GoogleAuthProvider } from "firebase/auth";
@@ -8,28 +8,35 @@ import { GoogleAuthProvider } from "firebase/auth";
 export const AuthContext = createContext(null);
 
 const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState('')
+    const [user, setUser] = useState('');
+    const [observerLoading, setObserverLoading] = useState(false);
+    const [loading , setLoading] = useState(false);
 
     // sign in with google
     const provider = new GoogleAuthProvider();
     const SignInGoogle = () => {
-        return signInWithPopup(auth , provider)
+        setLoading(true)
+        return signInWithPopup(auth, provider)
     }
 
     // sign up function
     const SignUp = (email, password) => {
+        setLoading(true)
         return createUserWithEmailAndPassword(auth, email, password)
     }
 
     // log in function
     const LogIn = (email, password) => {
+        setLoading(true)
         return signInWithEmailAndPassword(auth, email, password)
     }
 
     // auth state observer
     useEffect(() => {
+        setObserverLoading(true)
         const unSubscribe = onAuthStateChanged(auth, (credentialUser) => {
             setUser(credentialUser);
+            setObserverLoading(false)
         });
 
         return () => {
@@ -38,11 +45,23 @@ const AuthProvider = ({ children }) => {
     }, []);
 
 
+    // update users profile
+    const UpdateUserInfo = (info) => {
+        return updateProfile(auth.currentUser, info)
+    }
+
+
+
     const userInfo = {
         SignUp,
         LogIn,
         user,
-        SignInGoogle
+        SignInGoogle,
+        observerLoading,
+        UpdateUserInfo,
+        loading,
+        setLoading,
+
     }
 
     return (

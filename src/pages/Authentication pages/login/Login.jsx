@@ -9,10 +9,11 @@ const Login = () => {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    const { LogIn , SignInGoogle } = useAuth();
+    const { LogIn, SignInGoogle , setLoading } = useAuth();
 
 
     const handleLogin = e => {
+        setLoading(true)
         e.preventDefault();
         setError('');
         const form = e.target;
@@ -27,62 +28,69 @@ const Login = () => {
             .catch(error => {
                 setError(error.message)
             })
+            .finally(()=>{
+                setLoading(false)
+            })
     }
 
-const handleSignInGoogle = () => {
-    setError('')
-    SignInGoogle()
-        .then(() => {
-            navigate('/', { state: { message: 'SignIn Succesfull' } })
-        })
-        .catch((error) => {
-            setError(error.message)
-        })
+    const handleSignInGoogle = () => {
+        setError('')
+        SignInGoogle()
+            .then(() => {
+                navigate('/', { state: { message: 'SignIn Succesfull' } })
+            })
+            .catch((error) => {
+                setError(error.message)
+            })
+            .finally(()=>{
+                setLoading(false)
+            })
     }
 
 
-return (
-    <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto'>
-        <h2 className='text-3xl font-bold font-poppins text-center mb-10'>Log In</h2>
-        <hr className='border border-dashed my-10 border-gray-300' />
-        <form onSubmit={handleLogin}>
-            {/* get email */}
-            <div>
-                <label className=" block font-medium pl-2">email</label>
-                <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
-                    <FaRegUser />
-                    <input type="email" className=" w-full outline-none" placeholder="Email" name='email' required />
-                </div>
-            </div>
-
-            {/* get password */}
-            <div className='my-10'>
-                <label className=" block font-medium pl-2">password</label>
-                <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
-                    <RiLockPasswordLine />
-                    <input type={`${showPassword ? 'text' : 'password'}`} className=" w-full outline-none" placeholder="Password" name='password' required />
-
-                    <div onClick={() => setShowPassword(!showPassword)}>
-                        {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+    return (
+        <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto'>
+            <h2 className='text-3xl font-bold font-poppins text-center mb-10'>Log In</h2>
+            <hr className='border border-dashed my-10 border-gray-300' />
+            <form onSubmit={handleLogin}>
+                {/* get email */}
+                <div>
+                    <label className=" block font-medium pl-2">email</label>
+                    <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
+                        <FaRegUser />
+                        <input type="email" className=" w-full outline-none" placeholder="Email" name='email' required />
                     </div>
                 </div>
-            </div>
 
-            {/* error message */}
-            {error && <p className='my-3 text-red-400 font-bold text-center'>{error}</p>}
+                {/* get password */}
+                <div className='my-10'>
+                    <label className=" block font-medium pl-2">password</label>
+                    <div className='flex items-center border-gray-200 px-2 py-3 border-b-2 gap-2'>
+                        <RiLockPasswordLine />
+                        <input type={`${showPassword ? 'text' : 'password'}`} className=" w-full outline-none" placeholder="Password" name='password' required />
 
-            <p className='text-center my-2'>new to this website? <Link to='/signup' className='text-blue-400'>Sign Up</Link></p>
+                        <div onClick={() => setShowPassword(!showPassword)}>
+                            {showPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+                        </div>
+                    </div>
+                </div>
 
-            {/* signUp button */}
-            <input type="submit" className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#61D6DA] to-[#E33FF6] font-bold text-[1.125rem] text-white-color' value={'Login'} />
-        </form>
+                {/* error message */}
+                {error && <p className='my-3 text-red-400 font-bold text-center'>{error}</p>}
 
-        <p className='my-10 text-center text-orange-400'>or</p>
-        <button className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#FBBC05] to-[#4285F4] font-bold text-[1.125rem] text-white-color' onClick={handleSignInGoogle}>
-            Log In with Google
-        </button>
-    </div>
-);
+                <p className='text-center my-2'>new to this website? <Link to='/signup' className='text-blue-400'>Sign Up</Link></p>
+
+                {/* signUp button */}
+                <input type="submit" className='w-full rounded-3xl py-4 bg-gradient-to-r cursor-pointer from-[#61D6DA] to-[#E33FF6] font-bold text-[1.125rem] text-white-color' value={'Login'} />
+            </form>
+
+            <p className='my-10 text-center text-orange-400'>or</p>
+            <button className='w-full rounded-4xl py-4  cursor-pointer font-bold text-[1.125rem] flex items-center gap-3 justify-center border' onClick={handleSignInGoogle}>
+                <img src="./images/google.png" alt="" className='w-7' />
+                <h2>Sign Up with Google</h2>
+            </button>
+        </div>
+    );
 };
 
 export default Login;
