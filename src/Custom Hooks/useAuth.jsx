@@ -6,4 +6,4 @@ const useAuth = () => {
     return AuthInfo
 };
 
-export default useAuth;
+export default useAuth

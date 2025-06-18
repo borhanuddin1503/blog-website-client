@@ -13,13 +13,14 @@ const Navbar = () => {
         <>
             <li><NavLink to='/'>Home</NavLink></li>
             <li><NavLink to='/addBlog'>Add Blog</NavLink></li>
-            <li><NavLink to='/allBlog'>All Blogs</NavLink></li>
+            <li><NavLink to='/allBlogs'>All Blogs</NavLink></li>
             <li><NavLink to='/fetauredBlog'>Fetaured Blogs</NavLink></li>
+            <li><NavLink to='/myBlogs'>My Blogs</NavLink></li>
             <li><NavLink to='/wishlist'>Wishlist</NavLink></li>
         </> :
         <>
             <li><NavLink to='/'>Home</NavLink></li>
-            <li><NavLink to='/allBlog'>All Blogs</NavLink></li>
+            <li><NavLink to='/allBlogs'>All Blogs</NavLink></li>
             <li><NavLink to='/fetauredBlog'>Fetaured Blogs</NavLink></li>
         </>
 

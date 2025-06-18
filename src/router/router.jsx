@@ -7,6 +7,10 @@ import SignUp from "../pages/Authentication pages/signup/SignUp";
 import Login from "../pages/Authentication pages/login/login";
 import Home from "../pages/home/Home";
 import AddBlog from "../pages/AddBlog/AddBlog";
+import PrivateRouter from "../private routers/PrivateRouter";
+import AllBlog from "../pages/All Blog/AllBlog";
+import MyBlog from "../pages/UpdateBlog/MyBlog";
+import UpdateBlog from "../pages/UpdateBlog/UpdateBlog";
 
 
 export const router = createBrowserRouter([
@@ -28,14 +32,23 @@ export const router = createBrowserRouter([
       },
       {
         path: 'addBlog',
-        Component: AddBlog
+        element: <PrivateRouter><AddBlog></AddBlog></PrivateRouter>
+      },
+      {
+        path: 'allBlogs',
+        Component: AllBlog,
+      },
+      {
+        path:'myBlogs',
+        element: <PrivateRouter><MyBlog></MyBlog></PrivateRouter>
+      },
+      {
+        path:'/blogs/update/:id',
+        loader:({params})=> fetch(`http://localhost:3000/update/${params.id}`),
+        element:<PrivateRouter><UpdateBlog></UpdateBlog></PrivateRouter>
       }
     ]
   },
 ]);
 
-// const root = document.getElementById("root");
 
-// ReactDOM.createRoot(root).render(
-//   <RouterProvider router={router} />
-// );

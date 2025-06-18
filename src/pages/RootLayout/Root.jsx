@@ -1,14 +1,14 @@
 import React, { useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import { Outlet, useLocation, useNavigate } from 'react-router';
-import useAuth from '../../Custom Hooks/UseAuth';
+import { Outlet, useLocation, useNavigate,} from 'react-router';
 import Navbar from '../../shared components/Navbar';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const Root = () => {
     const location = useLocation();
     const toastMessage = location?.state?.message;
     const navigate = useNavigate();
-    const { observerLoading, loading } = useAuth();
+    const { observerLoading , loading } = useAuth();
 
     useEffect(() => {
         if (toastMessage) {

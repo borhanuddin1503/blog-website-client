@@ -1,7 +1,7 @@
 import React from 'react';
-import useAuth from '../../Custom Hooks/UseAuth';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const AddBlog = () => {
     const { user } = useAuth()
@@ -16,7 +16,7 @@ const AddBlog = () => {
         axios.post('http://localhost:3000/blogs', blogData)
             .then((res) => {
                 if (res.data.insertedId) {
-                    form.reset()
+                    form.reset();
                     Swal.fire({
                         title: "Blog Added Successfully",
                         icon: "success",
@@ -80,7 +80,7 @@ const AddBlog = () => {
                     <input type="text" className="input w-full" name='photo' placeholder="Photo Url" required />
                 </fieldset>
                 <fieldset className='fieldset'>
-                    <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription'></textarea>
+                    <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription' required></textarea>
                 </fieldset>
 
                 <fieldset className='fieldset'>

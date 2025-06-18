@@ -2,16 +2,19 @@ import React, { useState } from 'react';
 import { FaRegEyeSlash, FaRegUser, FaRegEye } from "react-icons/fa";
 import { RiLockPasswordLine } from "react-icons/ri";
 import useAuth from '../../../Custom Hooks/UseAuth';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const location = useLocation();
 
+    
     const { LogIn, SignInGoogle , setLoading } = useAuth();
-
-
+    const reservedLocation = (location?.state?.from);
+    
+    
     const handleLogin = e => {
         setLoading(true)
         e.preventDefault();
@@ -19,10 +22,10 @@ const Login = () => {
         const form = e.target;
         const formData = new FormData(form);
         const userInfo = Object.fromEntries(formData.entries());
-
+        
         LogIn(userInfo.email, userInfo.password)
             .then(() => {
-                navigate('/', { state: { message: 'Login Succesfull' } });
+                navigate(`${reservedLocation || '/'}`, { state: { message: 'Login Succesfull' } });
                 form.reset()
             })
             .catch(error => {
@@ -37,7 +40,7 @@ const Login = () => {
         setError('')
         SignInGoogle()
             .then(() => {
-                navigate('/', { state: { message: 'SignIn Succesfull' } })
+                navigate(`${reservedLocation || '/'}`, { state: { message: 'SignIn Succesfull' } })
             })
             .catch((error) => {
                 setError(error.message)
