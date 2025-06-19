@@ -24,7 +24,7 @@ const MyBlogList = ({ myBlogPromise }) => {
                 </thead>
                 <tbody>
                     {/* row 1 */}
-                    {myBlogData.map(( data , index) => <tr>
+                    {myBlogData.map(( data , index) => <tr key={index}>
                         <th>
                             <label>
                                 {index + 1}

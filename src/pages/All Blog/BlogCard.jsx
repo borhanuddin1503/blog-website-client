@@ -1,8 +1,36 @@
+import axios from 'axios';
 import React from 'react';
 import { CiHeart } from "react-icons/ci";
+import Swal from 'sweetalert2';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const BlogCard = ({ blog }) => {
-    const { photo, title, description, select } = blog;
+    const blogData = blog;
+    const { photo, title, description, select } = blogData;
+    const {user} = useAuth();
+
+    const handleAddToWishLIst = () => {
+        const blogDetails = {...blogData , wishLIstEmail: user.email};
+        axios.post('http://localhost:3000/wishList', blogDetails)
+            .then((res) => {
+                if (res.data.insertedId) {
+                    Swal.fire({
+                        title: "Blog Added To WishList",
+                        icon: "success",
+                        draggable: false,
+                        timer: '1000'
+                    });
+                }
+            })
+            .catch(() => {
+                Swal.fire({
+                    title: "blog Dosent Addeded",
+                    icon: "error",
+                    draggable: false,
+                    timer: '1000'
+                });
+            })
+    }
 
     return (
         <div className="w-full max-w-96 bg-white shadow-lg rounded-2xl overflow-hidden flex flex-col">
@@ -11,7 +39,7 @@ const BlogCard = ({ blog }) => {
                 <img
                     src={photo}
                     alt={title}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105" 
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                 />
             </div>
 
@@ -32,7 +60,7 @@ const BlogCard = ({ blog }) => {
                     <button className="text-sm font-semibold text-white bg-gradient-to-r from-[#C943E1] to-[#6F0FEB] px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition">
                         Details
                     </button>
-                    <button className="text-gray-500 hover:text-red-500 transition">
+                    <button className="text-gray-500 hover:text-red-500 transition" onClick={handleAddToWishLIst}>
                         <CiHeart size={24} />
                     </button>
                 </div>

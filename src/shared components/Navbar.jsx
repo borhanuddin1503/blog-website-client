@@ -1,6 +1,6 @@
 import React from 'react';
-import useAuth from '../Custom Hooks/UseAuth';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
+import useAuth from '../Custom Hooks/useAuth';
 
 const Navbar = () => {
 

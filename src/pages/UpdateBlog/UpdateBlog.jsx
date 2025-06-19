@@ -1,10 +1,11 @@
 import axios from 'axios';
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 import Swal from 'sweetalert2';
 
 const UpdateBlog = () => {
     const {title , select , description , email , photo , longDescription , _id} = useLoaderData()
+    const navigate = useNavigate();
 
     const handleUpdateBlog = e => {
         e.preventDefault();
@@ -23,6 +24,7 @@ const UpdateBlog = () => {
                         draggable: false,
                         timer: '1000'
                     });
+                    navigate('/allBlogs')
                 }
             })
             .catch(() => {
