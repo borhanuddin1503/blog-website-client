@@ -1,5 +1,6 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
 const MyWishList = ({ datas }) => {
@@ -76,7 +77,7 @@ const MyWishList = ({ datas }) => {
                             <td>{data.select}</td>
                             <th>
                                 <div className='flex gap-2'>
-                                    <button className='btn'>Details</button>
+                                    <button className='btn'><Link to={`/allblogs/${data._id}`}>Details</Link></button>
                                     <button className='btn' onClick={() => handleDelete(data._id)}>Delete</button>
                                 </div>
                             </th>

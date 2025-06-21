@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import BlogCard from './BlogCard';
 import { CiSearch } from 'react-icons/ci';
 import axios from 'axios';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const AllBlog = () => {
     const [blogsData, setBlogsData] = useState([]);
     const [search, setSearch] = useState('');
+    const { setLoading } = useAuth();
 
     const fetchBlogs = async (searchValue = '', category = '') => {
         axios.get(`http://localhost:3000/allblogs?search=${searchValue}&category=${category}`)
@@ -15,9 +17,12 @@ const AllBlog = () => {
     };
 
     useEffect(() => {
-
-        fetchBlogs();
-
+        const loadFirst = async () => {
+            setLoading(true)
+            await fetchBlogs();
+            setLoading(false)
+        }
+        loadFirst()
     }, []);
 
     const handleSearch = (e) => {

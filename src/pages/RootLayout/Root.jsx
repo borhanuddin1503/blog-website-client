@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
-import { Outlet, useLocation, useNavigate,} from 'react-router';
+import { Outlet, useLocation, useNavigate, useNavigation, } from 'react-router';
 import Navbar from '../../shared components/Navbar';
 import useAuth from '../../Custom Hooks/useAuth';
 
@@ -8,7 +8,8 @@ const Root = () => {
     const location = useLocation();
     const toastMessage = location?.state?.message;
     const navigate = useNavigate();
-    const { observerLoading , loading } = useAuth();
+    const { observerLoading, loading } = useAuth();
+    const navigation = useNavigation();
 
     useEffect(() => {
         if (toastMessage) {
@@ -23,14 +24,22 @@ const Root = () => {
         </div>
     }
 
+    console.log(navigation.state)
+
+    if (navigation.state === 'loading') {
+        return <div className='h-screen w-full flex items-center justify-center'>
+            <span className="loading loading-spinner text-error"></span>
+        </div>
+    }
+
     return (
         <div>
             <Navbar></Navbar>
             <div className='lg:max-w-10/12 mx-auto p-5'>
-                { loading ? <div className='h-screen w-full flex items-center justify-center'>
+                {loading ? <div className='h-screen w-full flex items-center justify-center'>
                     <span className="loading loading-spinner text-error"></span>
-                </div> : 
-                <Outlet></Outlet>
+                </div> :
+                    <Outlet></Outlet>
                 }
             </div>
             <ToastContainer />

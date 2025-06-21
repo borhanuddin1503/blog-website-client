@@ -12,6 +12,7 @@ import AllBlog from "../pages/All Blog/AllBlog";
 import MyBlog from "../pages/UpdateBlog/MyBlog";
 import UpdateBlog from "../pages/UpdateBlog/UpdateBlog";
 import WishList from "../pages/wishList/WishList";
+import BlogDetails from "../pages/Blog Details/BlogDetails";
 
 
 export const router = createBrowserRouter([
@@ -40,13 +41,19 @@ export const router = createBrowserRouter([
         Component: AllBlog,
       },
       {
+        path: '/allBlogs/:id',
+        loader: ({params}) => fetch(`http://localhost:3000/allblogs/${params.id}`),
+        Component: BlogDetails
+
+      },
+      {
         path:'myBlogs',
         element: <PrivateRouter><MyBlog></MyBlog></PrivateRouter>
       },
       {
         path:'blogs/update/:id',
         loader:({params})=> fetch(`http://localhost:3000/update/${params.id}`),
-        element:<PrivateRouter><UpdateBlog></UpdateBlog></PrivateRouter>
+        element:<PrivateRouter><UpdateBlog></UpdateBlog></PrivateRouter>,
       },
       {
         path:'wishlist',

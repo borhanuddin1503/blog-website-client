@@ -3,10 +3,11 @@ import React from 'react';
 import { CiHeart } from "react-icons/ci";
 import Swal from 'sweetalert2';
 import useAuth from '../../Custom Hooks/useAuth';
+import { Link } from 'react-router';
 
 const BlogCard = ({ blog }) => {
     const blogData = blog;
-    const { photo, title, description, select } = blogData;
+    const { photo, title, description, select ,_id } = blogData;
     const {user} = useAuth();
 
     const handleAddToWishLIst = () => {
@@ -58,7 +59,9 @@ const BlogCard = ({ blog }) => {
                 {/* Action Buttons */}
                 <div className="flex justify-between items-center pt-4 mt-auto border-t border-gray-200">
                     <button className="text-sm font-semibold text-white bg-gradient-to-r from-[#C943E1] to-[#6F0FEB] px-4 py-2 rounded-lg shadow-md hover:opacity-90 transition">
-                        Details
+                        <Link to={`/allblogs/${_id}`}>
+                            Details
+                        </Link>
                     </button>
                     <button className="text-gray-500 hover:text-red-500 transition" onClick={handleAddToWishLIst}>
                         <CiHeart size={24} />
