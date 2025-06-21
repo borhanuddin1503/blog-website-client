@@ -26,22 +26,23 @@ const Root = () => {
 
     console.log(navigation.state)
 
-    if (navigation.state === 'loading') {
-        return <div className='h-screen w-full flex items-center justify-center'>
-            <span className="loading loading-spinner text-error"></span>
-        </div>
-    }
-
     return (
         <div>
             <Navbar></Navbar>
-            <div className='lg:max-w-10/12 mx-auto p-5'>
-                {loading ? <div className='h-screen w-full flex items-center justify-center'>
-                    <span className="loading loading-spinner text-error"></span>
-                </div> :
-                    <Outlet></Outlet>
-                }
-            </div>
+            {
+                navigation.state === 'loading' ? <div>
+                    <div className='h-screen w-full flex items-center justify-center'>
+                        <span className="loading loading-spinner text-error"></span>
+                    </div>
+                </div> : <div className='lg:max-w-10/12 mx-auto p-5'>
+                    {loading ? <div className='h-screen w-full flex items-center justify-center'>
+                        <span className="loading loading-spinner text-error"></span>
+                    </div> :
+                        <Outlet></Outlet>
+                    }
+                </div>
+            }
+
             <ToastContainer />
         </div>
     );

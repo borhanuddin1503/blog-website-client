@@ -2,34 +2,37 @@ import React, { useEffect, useState } from 'react';
 import BlogCard from './BlogCard';
 import { CiSearch } from 'react-icons/ci';
 import axios from 'axios';
-import useAuth from '../../Custom Hooks/useAuth';
 
 const AllBlog = () => {
     const [blogsData, setBlogsData] = useState([]);
     const [search, setSearch] = useState('');
-    const { setLoading } = useAuth();
-
-    const fetchBlogs = async (searchValue = '', category = '') => {
+    const [loading, setLoading] = useState(true); 
+    
+    const fetchBlogs = (searchValue = '', category = '') => {
+        setLoading(true); 
         axios.get(`http://localhost:3000/allblogs?search=${searchValue}&category=${category}`)
             .then((res) => {
                 setBlogsData(res.data);
             })
+            .catch(err => {
+                console.error("Error fetching blogs:", err);
+                setBlogsData([]);
+            })
+            .finally(() => setLoading(false)); 
     };
 
+    // Initial load
     useEffect(() => {
-        const loadFirst = async () => {
-            setLoading(true)
-            await fetchBlogs();
-            setLoading(false)
-        }
-        loadFirst()
+        fetchBlogs();
     }, []);
 
+    // Handle search submit
     const handleSearch = (e) => {
         e.preventDefault();
         fetchBlogs(search);
     };
 
+    // Handle category select
     const handleCategorey = e => {
         const categoryValue = e.target.value;
         fetchBlogs('', categoryValue);
@@ -55,31 +58,41 @@ const AllBlog = () => {
                     </div>
                 </form>
 
-
                 {/* category functionality */}
-                <select defaultValue="Pick a Category" name='select' defaultChecked='Select a Category' className="select max-w-80" onChange={handleCategorey}>
-                    <option value={''}>Select a Category</option>
-                    <option value={'Career & Freelancing'}>Career & Freelancing</option>
-                    <option value={'Tech Tips & Tutorials'}>Tech Tips & Tutorials</option>
-                    <option value={'DevOps & Deployment'}>DevOps & Deployment</option>
-                    <option value={'Mobile App Development'}>Mobile App Development</option>
-                    <option value={'Cybersecurity'}>Cybersecurity</option>
-                    <option value={'AI & Machine Learning'}>AI & Machine Learning</option>
-                    <option value={'Programming'}>Programming</option>
-                    <option value={'Web Development'}>Web Development</option>
-                    <option value={'Tech News'}>Tech News</option>
-                    <option value={'Web Design'}>Web Design</option>
+                <select
+                    defaultValue=""
+                    name='select'
+                    className="select max-w-80"
+                    onChange={handleCategorey}
+                >
+                    <option value="">Select a Category</option>
+                    <option value="Career & Freelancing">Career & Freelancing</option>
+                    <option value="Tech Tips & Tutorials">Tech Tips & Tutorials</option>
+                    <option value="DevOps & Deployment">DevOps & Deployment</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="AI & Machine Learning">AI & Machine Learning</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Tech News">Tech News</option>
+                    <option value="Web Design">Web Design</option>
                 </select>
             </div>
 
-            {/* all Blogs */}
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
-                {
-                    blogsData.length > 0
-                        ? blogsData.map(blog => <BlogCard blog={blog} key={blog._id} />)
-                        : <p className='text-center col-span-3 text-red-500 font-bold'>No blogs found</p>
-                }
-            </div>
+            {/* loading UI */}
+            {loading ? (
+                <div className='h-60 flex justify-center items-center'>
+                    <span className="loading loading-spinner text-error"></span>
+                </div>
+            ) : (
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+                    {
+                        blogsData.length > 0
+                            ? blogsData.map(blog => <BlogCard blog={blog} key={blog._id} />)
+                            : <p className='text-center col-span-3 text-red-500 font-bold'>No blogs found</p>
+                    }
+                </div>
+            )}
         </div>
     );
 };
