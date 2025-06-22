@@ -11,7 +11,8 @@ const BlogCard = ({ blog }) => {
     const {user} = useAuth();
 
     const handleAddToWishLIst = () => {
-        const blogDetails = {...blogData , wishLIstEmail: user.email};
+        const {_id , ...filteredBlogData} = blog; 
+        const blogDetails = {...filteredBlogData , wishLIstEmail: user.email};
         axios.post('http://localhost:3000/wishList', blogDetails)
             .then((res) => {
                 if (res.data.insertedId) {

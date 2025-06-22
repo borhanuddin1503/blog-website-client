@@ -60,7 +60,7 @@ const Navbar = () => {
             <div className="navbar-end">
                 {user ? <div className='flex gap-3 items-center'>
                     <button className='btn' onClick={handleSignOut}>Sign Out</button>
-                    <img src={user?.photoURL} alt="" className='w-12 rounded-full' />
+                    <img src={user?.photoURL} alt="" className='w-12 h-12 rounded-full' />
                 </div>
                     :
                     <div className='flex gap-2'>

@@ -7,7 +7,7 @@ const AllBlog = () => {
     const [blogsData, setBlogsData] = useState([]);
     const [search, setSearch] = useState('');
     const [loading, setLoading] = useState(true); 
-    
+
     const fetchBlogs = (searchValue = '', category = '') => {
         setLoading(true); 
         axios.get(`http://localhost:3000/allblogs?search=${searchValue}&category=${category}`)
@@ -81,7 +81,7 @@ const AllBlog = () => {
 
             {/* loading UI */}
             {loading ? (
-                <div className='h-60 flex justify-center items-center'>
+                <div className='h-screen flex justify-center items-center'>
                     <span className="loading loading-spinner text-error"></span>
                 </div>
             ) : (

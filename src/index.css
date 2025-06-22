@@ -6,7 +6,7 @@
 :root {
     --primary: rgb(29, 235, 84);
     --secondary: rgb(212, 23, 255);
-    --pink: rgba(88, 4, 254, 0.701);
+    --button: rgba(88, 4, 254, 0.701);
     --white: rgb(255, 255, 255);
     --active: rgb(130, 213, 4);
 }
@@ -22,7 +22,7 @@
 [theme = 'light']{
      --primary: rgb(29, 235, 84);
     --secondary: rgb(212, 23, 255);
-    --pink: rgba(88, 4, 254, 0.701);
+    --button: rgba(88, 4, 254, 0.701);
     --white: rgb(255, 255, 255);
     --active: rgb(130, 213, 4);
 }
@@ -32,6 +32,8 @@
     --color-secondary-color: var(--secondary);
     --color-pink-color: var(--pink);
     --color-white-color: var(--white);
+    --color-button-color: var(--button);
+
 }
 
 @theme {
