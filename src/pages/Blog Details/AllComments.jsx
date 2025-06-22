@@ -1,15 +1,14 @@
-import React, {  useEffect, useState } from 'react';
 
 const AllComments = ({ commentsInfo }) => {
-    const [comments , setComments] = useState(commentsInfo);
     
-    useEffect(()=>{
-        setComments(commentsInfo)
-    }, [commentsInfo])
+
+    const comments = commentsInfo;
+
+    
 
     return (
         <div>
-            {comments?.length > 0 ?
+            {comments.length > 0 ?
                 comments.map(comment => {
                     const { _id, userProfile, userName, commentText } = comment;
                     return (

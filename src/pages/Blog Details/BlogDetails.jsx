@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import useAuth from '../../Custom Hooks/useAuth';
 import axios from 'axios';
 import Swal from 'sweetalert2';
@@ -50,8 +50,11 @@ const BlogDetails = () => {
 
     return (
         <div className='lg:mx-20 lg:my-5 bg-gray-100 p-5 flex flex-col gap-5 items-center'>
-            <div>
+            <div className='flex gap-2'>
                 <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'>{select}</p>
+                {
+                    email === user.email ? <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'> <Link to={`/blogs/update/${_id}`} >Update</Link></p> : ''
+                }
             </div>
             <h2 className='text-4xl font-bold'>{title}</h2>
             <p className='text-gray-400 leading-6 text-center'>{description}</p>
