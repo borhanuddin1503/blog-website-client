@@ -1,3 +1,3 @@
-export const MyWishListApiPromise = (email) => {
-    return fetch(`http://localhost:3000/wishList?email=${email}`).then(res => res.json())
+export const MyWishListApiPromise = (user) => {
+    return fetch(`http://localhost:3000/wishList?email=${user.email}` , { headers: { authorization: `Bearer ${user.accessToken}` } }).then(res => res.json())
 }

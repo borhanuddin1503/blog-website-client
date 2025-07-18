@@ -1,10 +1,24 @@
 import axios from 'axios';
-import React from 'react';
-import { useLoaderData, useNavigate } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import Swal from 'sweetalert2';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const UpdateBlog = () => {
-    const {title , select , description , email , photo , longDescription , _id} = useLoaderData()
+    const [blog, setBlog] = useState();
+    const [loading , setLoading] = useState(false);
+    const params = useParams();
+    const { user } = useAuth();
+
+
+    useEffect(() => {
+        setLoading(true)
+        axios.get(`http://localhost:3000/update/${params.id}` , { headers: { authorization: `Bearer ${user.accessToken}`} }).then((res) => {
+            setBlog(res.data)
+        })
+        .finally(() => setLoading(false))
+    }, [params.id])
+
     const navigate = useNavigate();
 
     const handleUpdateBlog = e => {
@@ -12,9 +26,9 @@ const UpdateBlog = () => {
 
         const form = e.target;
         const formData = new FormData(form);
-        const blogData = Object.fromEntries(formData.entries(_id));
+        const blogData = Object.fromEntries(formData.entries());
 
-        axios.put(`http://localhost:3000/blogs/${_id}`, blogData)
+        axios.put(`http://localhost:3000/blogs/${_id}`, blogData, { headers: { authorization: `Bearer ${user.accessToken}` } })
             .then((res) => {
                 if (res.data.modifiedCount) {
                     form.reset();
@@ -36,6 +50,19 @@ const UpdateBlog = () => {
                 });
             })
     }
+
+    if (loading) {
+        return <div className="h-screen flex justify-center items-center">
+            <span className="loading loading-spinner text-warning"></span>
+        </div>;
+    }
+
+    if(!blog){
+        return <h2 className='text-2xl text-red-400 font-bold text-center'>Forbidden Access</h2>
+    }
+    
+    const { title, select, description, email, photo, longDescription, _id } = blog
+
 
     return (
         <div className='lg:px-28 md:px-20 px-5 md:py-17 py-5 space-y-8 border border-gray-400 rounded-2xl'>
@@ -69,7 +96,7 @@ const UpdateBlog = () => {
 
                     <fieldset className='fieldset '>
                         <label className="label">Description</label>
-                        <input type="text" className="input w-full" name='description' placeholder="Description" required defaultValue={description}/>
+                        <input type="text" className="input w-full" name='description' placeholder="Description" required defaultValue={description} />
                     </fieldset>
 
                     <fieldset className='fieldset '>
@@ -79,7 +106,7 @@ const UpdateBlog = () => {
                 </div>
                 <fieldset className='fieldset '>
                     <label className="label">Photo</label>
-                    <input type="text" className="input w-full" name='photo' placeholder="Photo Url" required defaultValue={photo}/>
+                    <input type="text" className="input w-full" name='photo' placeholder="Photo Url" required defaultValue={photo} />
                 </fieldset>
                 <fieldset className='fieldset'>
                     <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription' required defaultValue={longDescription}></textarea>

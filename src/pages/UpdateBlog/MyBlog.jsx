@@ -6,7 +6,7 @@ import useAuth from '../../Custom Hooks/useAuth';
 const MyBlog = () => {
 
     const {user} = useAuth();
-    const myBlogPromise = MyBlogApiPromise(user.email)
+    const myBlogPromise = MyBlogApiPromise(user)
 
     return (
         <div>

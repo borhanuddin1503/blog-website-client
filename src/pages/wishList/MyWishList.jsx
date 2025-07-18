@@ -1,17 +1,17 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React, {  useState } from 'react';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
+import WishList from './WishList';
+import useAuth from '../../Custom Hooks/useAuth';
 
 const MyWishList = ({ datas }) => {
-    const [wishListData, setWishListData] = useState([]);
+    const [wishListData, setWishListData] = useState(datas);
+    const{user} = useAuth();
 
-    useEffect(() => {
-        setWishListData(datas);
-    }, [])
     const handleDelete = (id) => {
         console.log(id)
-        axios.delete(`http://localhost:3000/wishList/${id}`)
+        axios.delete(`http://localhost:3000/wishList/${id}` , { headers: { authorization: `Bearer ${user.accessToken}` } })
             .then((res) => {
                 if (res.data.deletedCount) {
                     const filteredData = wishListData.filter((data) => data._id !== id);
@@ -33,9 +33,9 @@ const MyWishList = ({ datas }) => {
                 });
             })
     }
+    
 
-
-    if (wishListData.length !== 0) {
+    if (wishListData.length !== 0 && Array.isArray(wishListData)) {
         return (
             <div className="overflow-x-auto">
                 <table className="table">

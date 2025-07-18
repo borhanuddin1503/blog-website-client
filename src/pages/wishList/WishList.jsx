@@ -6,7 +6,7 @@ import WishListFatching from './WishListFatching';
 
 const WishList = () => {
     const {user} = useAuth();
-    const wishListPromise = MyWishListApiPromise(user.email);
+    const wishListPromise = MyWishListApiPromise(user);
 
     return (
         <div>

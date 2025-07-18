@@ -29,7 +29,9 @@ const Login = () => {
                 form.reset()
             })
             .catch(error => {
-                setError(error.message)
+                setError(error.message);
+                navigate(`/login`, { state: { message: 'invalid email or password' } });
+
             })
             .finally(()=>{
                 setLoading(false)

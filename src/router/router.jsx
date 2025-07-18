@@ -13,7 +13,8 @@ import MyBlog from "../pages/UpdateBlog/MyBlog";
 import UpdateBlog from "../pages/UpdateBlog/UpdateBlog";
 import WishList from "../pages/wishList/WishList";
 import BlogDetails from "../pages/Blog Details/BlogDetails";
-
+import FeaturedBlogs from "../pages/FetaruedBlogs/FetauredBlogs";
+import NotFound from "../pages/NotFound/NotFound";
 
 export const router = createBrowserRouter([
   {
@@ -52,12 +53,18 @@ export const router = createBrowserRouter([
       },
       {
         path:'blogs/update/:id',
-        loader:({params})=> fetch(`http://localhost:3000/update/${params.id}`),
         element:<PrivateRouter><UpdateBlog></UpdateBlog></PrivateRouter>,
       },
       {
         path:'wishlist',
         element:<PrivateRouter><WishList></WishList></PrivateRouter>
+      },{
+        path:'fetauredBlog',
+        Component: FeaturedBlogs
+      },
+      {
+        path:'*',
+        Component:NotFound 
       }
     ]
   },
