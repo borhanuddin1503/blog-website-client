@@ -62,7 +62,7 @@ const AllBlog = () => {
                 <select
                     defaultValue=""
                     name='select'
-                    className="select max-w-80"
+                    className="select max-w-80 bg-background-color border-white"
                     onChange={handleCategorey}
                 >
                     <option value="">Select a Category</option>

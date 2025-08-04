@@ -1,13 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import useAuth from '../Custom Hooks/useAuth';
+import { LuSunMoon } from "react-icons/lu";
+import { MdOutlineWbSunny } from "react-icons/md";
+
 
 const Navbar = () => {
 
     const { user, signOutuser , setLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+    const [theme , setTheme] = useState('light');
 
+    const handleThemeToggle = () => {
+       setTheme(theme === 'light' ? 'dark' : 'light');
+    }
+
+    useEffect(() => {
+        const html = document.querySelector('html');
+        html.classList.remove('light' , 'dark')
+        html.classList.add(theme);
+    } , [theme])
 
     const links = user ?
         <>
@@ -38,8 +51,8 @@ const Navbar = () => {
     }
 
     return (
-        <div className="navbar bg-base-100 shadow-sm">
-            <div className="navbar-start">
+        <div className="navbar bg-primary-color shadow-sm justify-between">
+            <div className="md:navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
@@ -57,8 +70,13 @@ const Navbar = () => {
                     {links}
                 </ul>
             </div>
-            <div className="navbar-end">
-                {user ? <div className='flex gap-3 items-center'>
+            <div className="md:navbar-end flex">
+
+                <button onClick={handleThemeToggle} className='cursor-pointer'>
+                    {theme === 'light'? <LuSunMoon size={25}/> : <MdOutlineWbSunny size={25}/>}
+                </button>
+
+                {user ? <div className='flex gap-3 items-center ml-4'>
                     <button className='btn' onClick={handleSignOut}>Sign Out</button>
                     <img src={user?.photoURL} alt="" className='w-12 h-12 rounded-full' />
                 </div>

@@ -46,13 +46,13 @@ const AddBlog = () => {
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                     <fieldset className='fieldset p-0'>
                         <label className="label">Blog Title</label>
-                        <input type="text" className="input w-full" name='title' required placeholder="Title" />
+                        <input type="text" className="input w-full bg-background-color" name='title' required placeholder="Title" />
                     </fieldset>
 
                     {/* dropdown */}
                     <fieldset className="fieldset p-0">
                         <label className="label">Category</label>
-                        <select defaultValue="Pick a Category" name='select' className="select w-full">
+                        <select defaultValue="Pick a Category" name='select' className="select w-full bg-background-color">
                             <option value={'Career & Freelancing'}>Career & Freelancing</option>
                             <option value={'Tech Tips & Tutorials'}>Tech Tips & Tutorials</option>
                             <option value={'DevOps & Deployment'}>DevOps & Deployment</option>
@@ -68,17 +68,17 @@ const AddBlog = () => {
 
                     <fieldset className='fieldset '>
                         <label className="label">Description</label>
-                        <input type="text" className="input w-full" name='description' placeholder="Description" required />
+                        <input type="text" className="input w-full bg-background-color" name='description' placeholder="Description" required />
                     </fieldset>
 
                     <fieldset className='fieldset '>
                         <label className="label"> User Email </label>
-                        <input type="text" className="input w-full" name='email' placeholder="User Email" value={user.email} readOnly />
+                        <input type="text" className="input w-full bg-background-color" name='email' placeholder="User Email" value={user.email} readOnly />
                     </fieldset>
                 </div>
                 <fieldset className='fieldset '>
                     <label className="label">Photo</label>
-                    <input type="text" className="input w-full" name='photo' placeholder="Photo Url" required />
+                    <input type="text" className="input w-full bg-background-color" name='photo' placeholder="Photo Url" required />
                 </fieldset>
                 <fieldset className='fieldset'>
                     <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription' required></textarea>

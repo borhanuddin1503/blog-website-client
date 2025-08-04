@@ -1,10 +1,7 @@
 
 const AllComments = ({ commentsInfo }) => {
     
-
     const comments = commentsInfo;
-
-    
 
     return (
         <div>

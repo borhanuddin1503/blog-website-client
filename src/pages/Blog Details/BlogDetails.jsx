@@ -49,7 +49,7 @@ const BlogDetails = () => {
     }
 
     return (
-        <div className='lg:mx-20 lg:my-5 bg-gray-100 p-5 flex flex-col gap-5 items-center'>
+        <div className='lg:mx-20 lg:my-5 bg-gray-color p-5 flex flex-col gap-5 items-center'>
             <div className='flex gap-2'>
                 <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'>{select}</p>
                 {
@@ -67,26 +67,27 @@ const BlogDetails = () => {
 
                 {/* creat comments */}
                 {
-                    email === user.email ? <h2 className='text-red-400 font-bold text-2xl'>Can not comment on your own blog</h2> : <form onSubmit={handleAddComment}>
-                        <div className='w-full p-5 border rounded-2xl flex flex-col gap-5'>
-                            <div className='flex gap-3 items-center'>
-                                <img src={user.photoURL} alt="" className='w-12 h-12 rounded-full' />
-                                <h2 className='text-[1.25rem] font-bold'>{user.email}</h2>
+                    email === user.email ? <h2 className='text-red-400 font-bold text-2xl'>Can not comment on your own blog</h2> :
+                        <form onSubmit={handleAddComment}>
+                            <div className='w-full p-5 border rounded-2xl flex flex-col gap-5'>
+                                <div className='flex gap-3 items-center'>
+                                    <img src={user.photoURL} alt="" className='w-12 h-12 rounded-full' />
+                                    <h2 className='text-[1.25rem] font-bold'>{user.email}</h2>
+                                </div>
+                                <div>
+                                    <textarea name="commentText" id="" rows={3} className='border rounded-[10px] p-[5px] resize-none w-full'></textarea>
+                                </div>
+                                <div className='flex justify-end'>
+                                    <input type='submit' className='btn bg-button-color text-white-color' value={'Comment'}></input>
+                                </div>
                             </div>
-                            <div>
-                                <textarea name="commentText" id="" rows={3} className='border rounded-[10px] p-[5px] resize-none w-full'></textarea>
-                            </div>
-                            <div className='flex justify-end'>
-                                <input type='submit' className='btn bg-button-color text-white-color' value={'Comment'}></input>
-                            </div>
-                        </div>
-                    </form>
+                        </form>
                 }
 
                 {/* all comments */}
                 <div>
                     <Suspense fallback={<div className='h-screen w-full flex items-center justify-center'><span className="loading loading-spinner text-warning"></span></div>}>
-                        <CommnetFatching commentsPromise = {commentsPromise(_id)}></CommnetFatching>
+                        <CommnetFatching commentsPromise={commentsPromise(_id)}></CommnetFatching>
                     </Suspense>
                 </div>
 

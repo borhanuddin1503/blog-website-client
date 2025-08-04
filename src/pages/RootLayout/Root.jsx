@@ -17,7 +17,7 @@ const Root = () => {
         if (toastMessage) {
             toast(toastMessage)
         }
-        if(errorMessage){
+        if (errorMessage) {
             toast(errorMessage)
         }
         navigate(location.pathname, { replace: true, state: {} });
@@ -32,14 +32,16 @@ const Root = () => {
     console.log(navigation.state)
 
     return (
-        <div>
-            <Navbar></Navbar>
+        <div className='bg-background-color text-text-color'>
+            <div className='fixed z-10 w-full'>
+                <Navbar></Navbar>
+            </div>
             {
                 navigation.state === 'loading' ? <div>
                     <div className='h-screen w-full flex items-center justify-center'>
                         <span className="loading loading-spinner text-error"></span>
                     </div>
-                </div> : <div className='lg:max-w-10/12 mx-auto p-5'>
+                </div> : <div className='lg:max-w-10/12 mx-auto p-5 pt-16'>
                     {loading ? <div className='h-screen w-full flex items-center justify-center'>
                         <span className="loading loading-spinner text-error"></span>
                     </div> :

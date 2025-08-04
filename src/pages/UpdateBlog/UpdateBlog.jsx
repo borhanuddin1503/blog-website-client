@@ -74,13 +74,13 @@ const UpdateBlog = () => {
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                     <fieldset className='fieldset p-0'>
                         <label className="label">Blog Title</label>
-                        <input type="text" className="input w-full" name='title' required placeholder="Title" defaultValue={title} />
+                        <input type="text" className="input w-full bg-background-color" name='title' required placeholder="Title" defaultValue={title} />
                     </fieldset>
 
                     {/* dropdown */}
                     <fieldset className="fieldset p-0">
                         <label className="label">Category</label>
-                        <select defaultValue={select} name='select' className="select w-full">
+                        <select defaultValue={select} name='select' className="select w-full bg-background-color">
                             <option value={'Career & Freelancing'}>Career & Freelancing</option>
                             <option value={'Tech Tips & Tutorials'}>Tech Tips & Tutorials</option>
                             <option value={'DevOps & Deployment'}>DevOps & Deployment</option>
@@ -101,19 +101,19 @@ const UpdateBlog = () => {
 
                     <fieldset className='fieldset '>
                         <label className="label"> User Email </label>
-                        <input type="text" className="input w-full" name='email' placeholder="User Email" value={email} readOnly />
+                        <input type="text" className="input w-full bg-background-color" name='email' placeholder="User Email" value={email} readOnly />
                     </fieldset>
                 </div>
                 <fieldset className='fieldset '>
                     <label className="label">Photo</label>
-                    <input type="text" className="input w-full" name='photo' placeholder="Photo Url" required defaultValue={photo} />
+                    <input type="text" className="input w-full bg-background-color" name='photo' placeholder="Photo Url" required defaultValue={photo} />
                 </fieldset>
                 <fieldset className='fieldset'>
                     <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription' required defaultValue={longDescription}></textarea>
                 </fieldset>
 
                 <fieldset className='fieldset'>
-                    <input type="submit" value="Update" className='w-full  m-2 border py-3 rounded-[5px] cursor-pointer border-gray-400' />
+                    <input type="submit" value="Update" className='w-full bg-background-color m-2 border py-3 rounded-[5px] cursor-pointer border-gray-400' />
                 </fieldset>
             </form>
         </div>
