@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 const RecentBlogs = () => {
 
-    const recentBlogPromise = fetch('http://localhost:3000/recentBlogs').then(res => res.json());
+    const recentBlogPromise = fetch('https://assignment-11-server-chi-one.vercel.app/recentBlogs').then(res => res.json());
 
     return (
         <div className="my-5 md:my-20 border rounded-2xl p-5">

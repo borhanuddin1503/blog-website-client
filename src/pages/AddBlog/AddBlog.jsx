@@ -14,7 +14,7 @@ const AddBlog = () => {
         const formData = new FormData(form);
         const blogData = Object.fromEntries(formData.entries());
 
-        axios.post('http://localhost:3000/blogs',blogData , {headers:{authorization: `Bearer ${user.accessToken}`}})
+        axios.post('https://assignment-11-server-chi-one.vercel.app/blogs',blogData , {headers:{authorization: `Bearer ${user.accessToken}`}})
             .then((res) => {
                 if (res.data.insertedId) {
                     form.reset();

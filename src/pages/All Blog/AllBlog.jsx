@@ -10,7 +10,7 @@ const AllBlog = () => {
 
     const fetchBlogs = (searchValue = '', category = '') => {
         setLoading(true); 
-        axios.get(`http://localhost:3000/allblogs?search=${searchValue}&category=${category}`)
+        axios.get(`https://assignment-11-server-chi-one.vercel.app/allblogs?search=${searchValue}&category=${category}`)
             .then((res) => {
                 setBlogsData(res.data);
             })

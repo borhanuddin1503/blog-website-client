@@ -26,7 +26,7 @@ const BlogDetails = () => {
             userProfile: user.photoURL,
             commentText,
         }
-        axios.post('http://localhost:3000/comments', commentInfo)
+        axios.post('https://assignment-11-server-chi-one.vercel.app/comments', commentInfo)
             .then((res) => {
                 if (res.data.insertedId) {
                     form.reset();

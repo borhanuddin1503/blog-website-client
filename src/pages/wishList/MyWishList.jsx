@@ -11,7 +11,7 @@ const MyWishList = ({ datas }) => {
 
     const handleDelete = (id) => {
         console.log(id)
-        axios.delete(`http://localhost:3000/wishList/${id}` , { headers: { authorization: `Bearer ${user.accessToken}` } })
+        axios.delete(`https://assignment-11-server-chi-one.vercel.app/wishList/${id}` , { headers: { authorization: `Bearer ${user.accessToken}` } })
             .then((res) => {
                 if (res.data.deletedCount) {
                     const filteredData = wishListData.filter((data) => data._id !== id);

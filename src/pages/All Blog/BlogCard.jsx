@@ -13,7 +13,7 @@ const BlogCard = ({ blog }) => {
     const handleAddToWishLIst = () => {
         const {_id , ...filteredBlogData} = blog; 
         const blogDetails = {...filteredBlogData , wishLIstEmail: user.email};
-        axios.post('http://localhost:3000/wishList', blogDetails , { headers: { authorization: `Bearer ${user.accessToken}` }})
+        axios.post('https://assignment-11-server-chi-one.vercel.app/wishList', blogDetails , { headers: { authorization: `Bearer ${user.accessToken}` }})
         .then((res) => {
                 if (res.data.insertedId) {
                     Swal.fire({

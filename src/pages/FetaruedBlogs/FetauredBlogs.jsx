@@ -14,7 +14,7 @@ const FeaturedBlogs = () => {
 
   useEffect(() => {
     setLoading(true)
-    axios.get('http://localhost:3000/allblogs')
+    axios.get('https://assignment-11-server-chi-one.vercel.app/allblogs')
       .then(res => {
         const sortedBlogs = res.data
           .map(blog => ({

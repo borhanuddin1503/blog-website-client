@@ -43,7 +43,7 @@ export const router = createBrowserRouter([
       },
       {
         path: '/allBlogs/:id',
-        loader: ({params}) => fetch(`http://localhost:3000/allblogs/${params.id}`),
+        loader: ({params}) => fetch(`https://assignment-11-server-chi-one.vercel.app/allblogs/${params.id}`),
         Component: BlogDetails
 
       },

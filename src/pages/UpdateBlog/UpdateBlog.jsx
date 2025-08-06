@@ -13,7 +13,7 @@ const UpdateBlog = () => {
 
     useEffect(() => {
         setLoading(true)
-        axios.get(`http://localhost:3000/update/${params.id}` , { headers: { authorization: `Bearer ${user.accessToken}`} }).then((res) => {
+        axios.get(`https://assignment-11-server-chi-one.vercel.app/update/${params.id}` , { headers: { authorization: `Bearer ${user.accessToken}`} }).then((res) => {
             setBlog(res.data)
         })
         .finally(() => setLoading(false))
@@ -28,7 +28,7 @@ const UpdateBlog = () => {
         const formData = new FormData(form);
         const blogData = Object.fromEntries(formData.entries());
 
-        axios.put(`http://localhost:3000/blogs/${_id}`, blogData, { headers: { authorization: `Bearer ${user.accessToken}` } })
+        axios.put(`https://assignment-11-server-chi-one.vercel.app/blogs/${_id}`, blogData, { headers: { authorization: `Bearer ${user.accessToken}` } })
             .then((res) => {
                 if (res.data.modifiedCount) {
                     form.reset();
