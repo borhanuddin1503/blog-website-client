@@ -9,7 +9,7 @@ const RecentBlogs = () => {
 
     return (
         <div className="my-5 md:my-20 border rounded-2xl p-5">
-            <h2 className="my-10 text-2xl font-bold text-center">Recent Blog Section</h2>
+            <h2 className="my-10 text-2xl font-bold text-center text-heading">Recent Blog Section</h2>
             <Suspense fallback={<div className="flex h-screen w-full justify-center items-center"><span className="loading loading-spinner text-warning"></span></div>}>
                 <RecentBlogFatching recentBlogPromise={recentBlogPromise}></RecentBlogFatching>
                 <div className="mt-8 flex justify-center">

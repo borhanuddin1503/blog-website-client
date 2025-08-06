@@ -11,7 +11,9 @@
     --color-button-color: var(--button);
     --color-text-color: var(--text);
     --color-background-color: var(--background);
-    --color-gray-color: var(--gray)
+    --color-gray-color: var(--gray);
+    --color-card_bg: var(--card-bg);
+    --color-heading:var(--heading);
 }
 
 .dark{
@@ -20,9 +22,11 @@
     --pink: rgba(124, 48, 117, 0.701);
     --active: rgb(141, 37, 14);
     --button: rgb(216, 123, 108);
-    --background:#5E686D;
+    --background:#000;
     --text:white;
     --gray:gray;
+    --card-bg:#7F8CAA;
+    --heading:#fff;
 }
 
 .light{
@@ -34,6 +38,8 @@
     --background:white;
     --text:black;
     --gray:white;
+    --card-bg:white;
+    --heading:#328E6E;
 }
 
 .root{
@@ -45,6 +51,8 @@
     --background:white;
     --text:black;
     --gray:white;
+    --card-bg:white;
+    --heading:#328E6E;
 }
 
 

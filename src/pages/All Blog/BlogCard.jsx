@@ -35,9 +35,9 @@ const BlogCard = ({ blog }) => {
     }
 
     return (
-        <div className="w-full max-w-96 bg-white shadow-lg rounded-2xl overflow-hidden flex flex-col">
+        <div className="w-full max-w-96 bg-card_bg shadow-lg rounded-2xl overflow-hidden flex flex-col">
             {/* Blog Image */}
-            <div className="h-48 overflow-hidden">
+            <div className="h-48 overflow-hidden bg-white">
                 <img
                     src={photo}
                     alt={title}

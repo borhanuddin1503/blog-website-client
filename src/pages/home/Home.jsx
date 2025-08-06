@@ -3,6 +3,7 @@ import Banner from './Banners/Banner';
 import RecentBlogs from './RecentBlogs';
 import Newsletter from './newsletter/Newsletter';
 import StaticOne from './Static sections/StaticOne';
+import StaticTwo from './Static sections/StaticTwo';
 
 const Home = () => {
     return (
@@ -11,6 +12,7 @@ const Home = () => {
             <RecentBlogs></RecentBlogs>
             <Newsletter></Newsletter>
             <StaticOne></StaticOne>
+            <StaticTwo></StaticTwo>
         </div>
     );
 };

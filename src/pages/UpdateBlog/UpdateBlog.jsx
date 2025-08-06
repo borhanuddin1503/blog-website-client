@@ -74,13 +74,13 @@ const UpdateBlog = () => {
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
                     <fieldset className='fieldset p-0'>
                         <label className="label">Blog Title</label>
-                        <input type="text" className="input w-full bg-background-color" name='title' required placeholder="Title" defaultValue={title} />
+                        <input type="text" className="input w-full bg-background-color border" name='title' required placeholder="Title" defaultValue={title} />
                     </fieldset>
 
                     {/* dropdown */}
                     <fieldset className="fieldset p-0">
                         <label className="label">Category</label>
-                        <select defaultValue={select} name='select' className="select w-full bg-background-color">
+                        <select defaultValue={select} name='select' className="select w-full bg-background-color border">
                             <option value={'Career & Freelancing'}>Career & Freelancing</option>
                             <option value={'Tech Tips & Tutorials'}>Tech Tips & Tutorials</option>
                             <option value={'DevOps & Deployment'}>DevOps & Deployment</option>
@@ -96,12 +96,12 @@ const UpdateBlog = () => {
 
                     <fieldset className='fieldset '>
                         <label className="label">Description</label>
-                        <input type="text" className="input w-full" name='description' placeholder="Description" required defaultValue={description} />
+                        <input type="text" className="input w-full bg-background-color border" name='description' placeholder="Description" required defaultValue={description} />
                     </fieldset>
 
                     <fieldset className='fieldset '>
                         <label className="label"> User Email </label>
-                        <input type="text" className="input w-full bg-background-color" name='email' placeholder="User Email" value={email} readOnly />
+                        <input type="text" className="input w-full bg-background-color border" name='email' placeholder="User Email" value={email} readOnly />
                     </fieldset>
                 </div>
                 <fieldset className='fieldset '>

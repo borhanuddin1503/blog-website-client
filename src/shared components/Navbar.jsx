@@ -59,7 +59,7 @@ const Navbar = () => {
                     </div>
                     <ul
                         tabIndex={0}
-                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        className="menu menu-sm dropdown-content bg-background-color rounded-box z-1 mt-3 w-52 p-2 shadow text-text-color ">
                         {links}
                     </ul>
                 </div>
@@ -81,7 +81,7 @@ const Navbar = () => {
                     <img src={user?.photoURL} alt="" className='w-12 h-12 rounded-full' />
                 </div>
                     :
-                    <div className='flex gap-2'>
+                    <div className='flex gap-2 ml-4'>
                         <button className='btn'><Link to={'signup'}>Sign Up</Link></button>
                         <button className='btn'><Link to={'login'}>Login</Link></button>
                     </div>}

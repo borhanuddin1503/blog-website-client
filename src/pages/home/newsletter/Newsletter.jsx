@@ -19,7 +19,7 @@ const Newsletter = () => {
 
 
             <div className='flex-1'>
-                <h2 className='font-poppins text-3xl font-bold text-center'>Subscribe our Newsletter</h2>
+                <h2 className='font-poppins text-3xl font-bold text-center text-heading'>Subscribe our Newsletter</h2>
                 <form className='flex justify-center mt-5 w-full flex-col md:flex-row' onSubmit={handleSubscribe}>
                     <input type="email" required className='p-5 bg-black w-full text-white border rounded-[10px] placeholder-white' placeholder='your email' />
                     <input type="submit" className='p-5 border rounded-[10px] bg-black text-white' value={'Subscribe'} />
