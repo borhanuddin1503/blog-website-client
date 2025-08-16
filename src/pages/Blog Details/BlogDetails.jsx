@@ -10,10 +10,8 @@ import CommnetFatching from './CommnetFatching';
 const BlogDetails = () => {
 
     const blogData = useLoaderData();
-    console.log(blogData);
     const { _id, select, title, photo, description, longDescription, email } = blogData;
     const { user } = useAuth();
-    console.log(user)
 
 
     const handleAddComment = e => {
@@ -53,7 +51,7 @@ const BlogDetails = () => {
             <div className='flex gap-2'>
                 <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'>{select}</p>
                 {
-                    email === user.email ? <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'> <Link to={`/blogs/update/${_id}`} >Update</Link></p> : ''
+                    email === user?.email ? <p className='px-5 py-3 font-bold bg-red-300 text-white-color text-[.6rem] inline-block rounded-4xl'> <Link to={`/blogs/update/${_id}`} >Update</Link></p> : ''
                 }
             </div>
             <h2 className='text-4xl font-bold'>{title}</h2>
@@ -67,12 +65,12 @@ const BlogDetails = () => {
 
                 {/* creat comments */}
                 {
-                    email === user.email ? <h2 className='text-red-400 font-bold text-2xl'>Can not comment on your own blog</h2> :
+                    user && (email === user?.email ? <h2 className='text-red-400 font-bold text-2xl'>Can not comment on your own blog</h2> :
                         <form onSubmit={handleAddComment}>
                             <div className='w-full p-5 border rounded-2xl flex flex-col gap-5'>
                                 <div className='flex gap-3 items-center'>
-                                    <img src={user.photoURL} alt="" className='w-12 h-12 rounded-full' />
-                                    <h2 className='text-[1.25rem] font-bold'>{user.email}</h2>
+                                    <img src={user?.photoURL} alt="" className='w-12 h-12 rounded-full' />
+                                    <h2 className='text-[1.25rem] font-bold'>{user?.email}</h2>
                                 </div>
                                 <div>
                                     <textarea name="commentText" id="" rows={3} className='border rounded-[10px] p-[5px] resize-none w-full'></textarea>
@@ -81,7 +79,7 @@ const BlogDetails = () => {
                                     <input type='submit' className='btn bg-button-color text-white-color' value={'Comment'}></input>
                                 </div>
                             </div>
-                        </form>
+                        </form>)
                 }
 
                 {/* all comments */}

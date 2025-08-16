@@ -30,7 +30,6 @@ const Root = () => {
         </div>
     }
 
-    console.log(navigation.state)
 
     return (
         <div className='text-text-color relative'>

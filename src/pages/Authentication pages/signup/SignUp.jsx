@@ -24,7 +24,6 @@ const SignUp = () => {
         const form = e.target;
         const formData = new FormData(form);
         const userInfo = Object.fromEntries(formData.entries());
-        console.log(userInfo)
         const isValidPass = validatePassword(userInfo.password);
 
         if (isValidPass === true) {
