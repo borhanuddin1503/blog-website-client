@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { FaRegEyeSlash, FaRegUser, FaRegEye } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
-import useAuth from '../../../Custom Hooks/UseAuth';
 import { Link, useNavigate } from 'react-router';
+import useAuth from '../../../Custom Hooks/useAuth';
 
 const SignUp = () => {
     const [showPassword, setShowPassword] = useState(false);
@@ -67,7 +67,7 @@ const SignUp = () => {
 
 
     return (
-        <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto'>
+        <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto my-5'>
             <h2 className='text-3xl font-bold font-poppins text-center mb-10'>Sign Up</h2>
             <hr className='border border-dashed my-10 border-gray-300' />
             <form onSubmit={handleSignUp}>

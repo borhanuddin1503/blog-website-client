@@ -3,73 +3,81 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 
-@theme {
-    --color-primary-color: var(--primary);
-    --color-secondary-color: var(--secondary);
-    --color-pink-color: var(--pink);
-    --color-white-color: var(--white);
-    --color-button-color: var(--button);
-    --color-text-color: var(--text);
-    --color-background-color: var(--background);
-    --color-gray-color: var(--gray);
-    --color-card_bg: var(--card-bg);
-    --color-heading:var(--heading);
-}
 
-.dark{
-    --primary: rgb(139, 45, 45);
+
+:root {
+    --primary: #009cde;
+    --secondary: rgb(212, 23, 255);
+    --button: rgba(88, 4, 254, 0.701);
+    --white: rgb(255, 255, 255);
+    --active: rgb(130, 213, 4);
+    --background: white;
+    --text: black;
+    --gray: white;
+    --card-bg: white;
+    --heading: #328E6E;
+}
+.dark {
+    --primary: #009cde;
     --secondary: rgb(46, 88, 150);
     --pink: rgba(124, 48, 117, 0.701);
     --active: rgb(141, 37, 14);
     --button: rgb(216, 123, 108);
-    --background:#000;
-    --text:white;
-    --gray:gray;
-    --card-bg:#7F8CAA;
-    --heading:#fff;
+    --background: #000;
+    --text: white;
+    --gray: gray;
+    --card-bg: #7F8CAA;
+    --heading: #fff;
 }
 
-.light{
-    --primary: rgb(29, 235, 84);
-    --secondary: rgb(212, 23, 255);
-    --button: rgba(88, 4, 254, 0.701);
-    --white: rgb(255, 255, 255);
-    --active: rgb(130, 213, 4);
-    --background:white;
-    --text:black;
-    --gray:white;
-    --card-bg:white;
-    --heading:#328E6E;
-}
-
-.root{
-    --primary: rgb(29, 235, 84);
-    --secondary: rgb(212, 23, 255);
-    --button: rgba(88, 4, 254, 0.701);
-    --white: rgb(255, 255, 255);
-    --active: rgb(130, 213, 4);
-    --background:white;
-    --text:black;
-    --gray:white;
-    --card-bg:white;
-    --heading:#328E6E;
+@theme {
+    --color-primary-color: var(--primary);
+    --color-secondary-color: var(--secondary);
+    --color-background-color: var(--background);
+    /* --color-pink-color: var(--pink);
+    --color-white-color: var(--white);
+    --color-button-color: var(--button);
+    --color-text-color: var(--text);
+    --color-gray-color: var(--gray);
+    --color-card_bg: var(--card-bg);
+    --color-heading:var(--heading); */
 }
 
 
+html,
+body {
+    color-scheme: light dark;
+    background: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
 
 @theme {
     --font-poppins: "Poppins", sans-serif;
 }
 
-.active{
+/* Default (light mode) placeholder color */
+::placeholder {
+  color: #555; /* light gray */
+  opacity: 1; /* Firefox compatibility */
+}
+
+/* Dark mode placeholder color */
+.dark ::placeholder {
+  color: #ccc; /* light gray for dark background */
+  opacity: 1;
+}
+
+.active {
     position: relative;
 }
-.active::after{
+
+.active::after {
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
     height: 3px;
-    background: var(--active);
+    background: var(--primary);
     content: '';
 }

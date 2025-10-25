@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import useAuth from '../Custom Hooks/useAuth';
 import { LuSunMoon } from "react-icons/lu";
 import { MdOutlineWbSunny } from "react-icons/md";
+import useTheme from '../Custom Hooks/useTheme';
 
 
 const Navbar = () => {
@@ -10,17 +11,11 @@ const Navbar = () => {
     const { user, signOutuser , setLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
-    const [theme , setTheme] = useState('light');
+    const {theme , setTheme} = useTheme();
 
     const handleThemeToggle = () => {
        setTheme(theme === 'light' ? 'dark' : 'light');
     }
-
-    useEffect(() => {
-        const html = document.querySelector('html');
-        html.classList.remove('light' , 'dark')
-        html.classList.add(theme);
-    } , [theme])
 
     const links = user ?
         <>
@@ -51,7 +46,7 @@ const Navbar = () => {
     }
 
     return (
-        <div className="navbar bg-primary-color shadow-sm justify-between">
+        <nav className={`navbar  justify-between bg-background-color py-2 shadow-xl ${theme === 'dark' && 'border-b border-gray-500'}`}>
             <div className="md:navbar-start">
                 <div className="dropdown">
                     <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -66,7 +61,7 @@ const Navbar = () => {
                 <img src="./images/logo.png" className='w-12 hidden lg:block' alt="" />
             </div>
             <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1 gap-8 font-semibold">
+                <ul className="menu menu-horizontal px-1 gap-5 font-semibold">
                     {links}
                 </ul>
             </div>
@@ -77,16 +72,16 @@ const Navbar = () => {
                 </button>
 
                 {user ? <div className='flex gap-3 items-center ml-4'>
-                    <button className='btn' onClick={handleSignOut}>Sign Out</button>
+                    <button className='btn bg-transparent border-primary-color text-primary-color hover:bg-primary-color hover:text-white' onClick={handleSignOut}>Sign Out</button>
                     <img src={user?.photoURL} alt="" className='w-12 h-12 rounded-full' />
                 </div>
                     :
                     <div className='flex gap-2 ml-4'>
-                        <button className='btn'><Link to={'signup'}>Sign Up</Link></button>
-                        <button className='btn'><Link to={'login'}>Login</Link></button>
+                        <Link to={'signup'}><button className='btn bg-primary-color border border-primary-color text-white hover:text-primary-color hover:bg-transparent'>Sign Up</button></Link>
+                        <Link to={'login'}><button className='btn  border border-primary-color text-primary-color bg-transparent hover:text-white hover:bg-primary-color'>Login</button></Link>
                     </div>}
             </div>
-        </div>
+        </nav>
     );
 };
 

@@ -2,92 +2,149 @@ import React from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import useAuth from '../../Custom Hooks/useAuth';
-import { Headers } from '@tanstack/react-table';
 
 const AddBlog = () => {
-    const { user } = useAuth()
+    const { user } = useAuth();
 
-    const handleAddBlog = e => {
+    const handleAddBlog = async (e) => {
         e.preventDefault();
-
         const form = e.target;
         const formData = new FormData(form);
         const blogData = Object.fromEntries(formData.entries());
+        const finalData = {
+            ...blogData,
+            likes:[],
+            unlikes:[]
+        }
 
-        axios.post('https://assignment-11-server-chi-one.vercel.app/blogs',blogData , {headers:{authorization: `Bearer ${user.accessToken}`}})
-            .then((res) => {
-                if (res.data.insertedId) {
-                    form.reset();
-                    Swal.fire({
-                        title: "Blog Added Successfully",
-                        icon: "success",
-                        draggable: false,
-                        timer:'1000'
-                    });
-                }
-            })
-            .catch(() => { 
+        try {
+            const res = await axios.post('http://localhost:3000/blogs', finalData, {
+                headers: { authorization: `Bearer ${user.accessToken}` },
+            });
+
+            if (res.data.insertedId) {
+                form.reset();
                 Swal.fire({
-                        title: "blog Dosent Addeded",
-                        icon: "error",
-                        draggable: false,
-                        timer:'1000'
-                    });
-             })
-    }
+                    title: 'Blog Added Successfully',
+                    icon: 'success',
+                    timer: 1200,
+                    showConfirmButton: false,
+                });
+            }
+        } catch {
+            Swal.fire({
+                title: 'Blog Not Added',
+                icon: 'error',
+                timer: 1200,
+                showConfirmButton: false,
+            });
+        }
+    };
 
     return (
-        <div className='lg:px-28 md:px-20 px-5 md:py-17 py-5 space-y-8 border border-gray-400 rounded-2xl'>
-            <div className='text-center space-y-8'>
-                <h2 className='text-5xl font-bold'>Add Blog</h2>
-                <p className='font-sans md:px-15 px-5'>"Add Blog" allows users to create and publish a new blog post by providing a title, content, images, and relevant tags. Use this section to share your thoughts, experiences, or information with your audience in a structured and visually engaging way.</p>
-            </div>
-            <form onSubmit={handleAddBlog}>
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
-                    <fieldset className='fieldset p-0'>
-                        <label className="label">Blog Title</label>
-                        <input type="text" className="input w-full bg-background-color" name='title' required placeholder="Title" />
-                    </fieldset>
-
-                    {/* dropdown */}
-                    <fieldset className="fieldset p-0">
-                        <label className="label">Category</label>
-                        <select defaultValue="Pick a Category" name='select' className="select w-full bg-background-color">
-                            <option value={'Career & Freelancing'}>Career & Freelancing</option>
-                            <option value={'Tech Tips & Tutorials'}>Tech Tips & Tutorials</option>
-                            <option value={'DevOps & Deployment'}>DevOps & Deployment</option>
-                            <option value={'Mobile App Development'}>Mobile App Development</option>
-                            <option value={'Cybersecurity'}>Cybersecurity</option>
-                            <option value={'AI & Machine Learning'}>AI & Machine Learning</option>
-                            <option value={'Programming'}>Programming</option>
-                            <option value={'Web Development'}>Web Development</option>
-                            <option value={'Tech News'}>Tech News</option>
-                            <option value={'Web Design'}>Web Design</option>
-                        </select>
-                    </fieldset>
-
-                    <fieldset className='fieldset '>
-                        <label className="label">Description</label>
-                        <input type="text" className="input w-full bg-background-color" name='description' placeholder="Description" required />
-                    </fieldset>
-
-                    <fieldset className='fieldset '>
-                        <label className="label"> User Email </label>
-                        <input type="text" className="input w-full bg-background-color" name='email' placeholder="User Email" value={user.email} readOnly />
-                    </fieldset>
+        <div className="max-w-7xl mx-auto my-10 px-4 ">
+            <div className='border border-gray-300 p-4 md:p-8 rounded-xl shadow-sm'>
+                <div className="text-center mb-10 space-y-4">
+                    <h2 className="text-4xl font-bold">Add <span className='text-primary-color'>Blog</span></h2>
+                    <p className="text-gray-500 max-w-2xl mx-auto">
+                        Share your thoughts, tips, or experiences with others. Fill out the form below to publish your new blog post.
+                    </p>
                 </div>
-                <fieldset className='fieldset '>
-                    <label className="label">Photo</label>
-                    <input type="text" className="input w-full bg-background-color" name='photo' placeholder="Photo Url" required />
-                </fieldset>
-                <fieldset className='fieldset'>
-                    <textarea rows={10} className='resize-none w-full  m-2 border p-3 rounded-[5px] border-gray-400' placeholder='Your Description' name='longDescription' required></textarea>
-                </fieldset>
 
-                <fieldset className='fieldset'>
-                    <input type="submit" value="Creat" className='w-full  m-2 border py-3 rounded-[5px] cursor-pointer border-gray-400' />
-                </fieldset>
-            </form>
+                <form onSubmit={handleAddBlog} className="space-y-6">
+                    {/* Blog Title */}
+                    <div>
+                        <label className="block font-medium mb-2">Blog Title</label>
+                        <input
+                            type="text"
+                            name="title"
+                            placeholder="Enter blog title"
+                            required
+                            className="w-full border border-gray-400 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-color"
+                        />
+                    </div>
+
+                    {/* Category */}
+                    <div>
+                        <label className="block font-medium mb-2">Category</label>
+                        <select
+                            name="select"
+                            required
+                            className="w-full border border-gray-400 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-color"
+                        >
+                            <option className='bg-background-color' value="">Select a Category</option>
+                            <option className='bg-background-color' value="Career & Freelancing">Career & Freelancing</option>
+                            <option className='bg-background-color' value="Tech Tips & Tutorials">Tech Tips & Tutorials</option>
+                            <option className='bg-background-color' value="DevOps & Deployment">DevOps & Deployment</option>
+                            <option className='bg-background-color' value="Mobile App Development">Mobile App Development</option>
+                            <option className='bg-background-color' value="Cybersecurity">Cybersecurity</option>
+                            <option className='bg-background-color' value="AI & Machine Learning">AI & Machine Learning</option>
+                            <option className='bg-background-color' value="Programming">Programming</option>
+                            <option className='bg-background-color' value="Web Development">Web Development</option>
+                            <option className='bg-background-color' value="Tech News">Tech News</option>
+                            <option className='bg-background-color' value="Web Design">Web Design</option>
+                        </select>
+                    </div>
+
+                    {/* Short Description */}
+                    <div>
+                        <label className="block font-medium mb-2">Short Description</label>
+                        <input
+                            type="text"
+                            name="description"
+                            placeholder="Enter short description"
+                            required
+                            className="w-full border border-gray-400 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-color"
+                        />
+                    </div>
+
+                    {/* User Email */}
+                    <div>
+                        <label className="block font-medium mb-2">User Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            value={user.email}
+                            readOnly
+                            className="w-full border border-gray-400 rounded-md p-3  cursor-not-allowed focus:ring-primary-color"
+                        />
+                    </div>
+
+                    {/* Image URL */}
+                    <div>
+                        <label className="block font-medium mb-2">Photo URL</label>
+                        <input
+                            type="text"
+                            name="photo"
+                            placeholder="Enter image URL"
+                            required
+                            className="w-full border border-gray-400 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-primary-color"
+                        />
+                    </div>
+
+                    {/* Long Description */}
+                    <div>
+                        <label className="block font-medium mb-2">Long Description</label>
+                        <textarea
+                            name="longDescription"
+                            rows="8"
+                            placeholder="Write your blog content here..."
+                            required
+                            className="w-full border border-gray-400 rounded-md p-3 resize-none focus:outline-none focus:ring-2 focus:ring-primary-color"
+                        ></textarea>
+                    </div>
+
+                    {/* Submit Button */}
+                    <div>
+                        <button
+                            type="submit"
+                            className="w-full bg-primary-color cursor-pointer text-white font-medium py-3 rounded-md hover:bg-primary/90 transition"
+                        >
+                            Create Blog
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 };

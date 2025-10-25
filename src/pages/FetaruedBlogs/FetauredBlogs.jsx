@@ -14,7 +14,7 @@ const FeaturedBlogs = () => {
 
   useEffect(() => {
     setLoading(true)
-    axios.get('https://assignment-11-server-chi-one.vercel.app/allblogs')
+    axios.get('http://localhost:3000/allblogs')
       .then(res => {
         const sortedBlogs = res.data
           .map(blog => ({
@@ -57,10 +57,10 @@ const FeaturedBlogs = () => {
   }
 
   return (
-    <div className="p-5">
+    <div className="p-5 max-w-7xl mx-auto px-4">
       <h2 className="text-2xl font-bold mb-4">Top 10 Featured Blogs</h2>
       <table className="table-auto w-full border border-gray-300">
-        <thead className="bg-gray-100">
+        <thead className="bg-primary-color text-white">
           {table.getHeaderGroups().map(headerGroup => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map(header => {

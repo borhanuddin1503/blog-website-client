@@ -54,7 +54,7 @@ const Login = () => {
 
 
     return (
-        <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto'>
+        <div className='py-10 px-7 border rounded-2xl max-w-130 mx-auto my-5'>
             <h2 className='text-3xl font-bold font-poppins text-center mb-10'>Log In</h2>
             <hr className='border border-dashed my-10 border-gray-300' />
             <form onSubmit={handleLogin}>

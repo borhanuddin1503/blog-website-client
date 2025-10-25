@@ -22,7 +22,7 @@ const Footer = () => {
         </>
 
     return (
-        <footer className="footer sm:footer-horizontal text-text-color place-items-center p-10">
+        <footer className="footer sm:footer-horizontal text-text-color place-items-center p-10 bg-black text-white">
             <aside>
                 <img src="./images/logo.png" alt="" className='w-12' />
                 <p>
